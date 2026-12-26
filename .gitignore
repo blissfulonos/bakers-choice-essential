@@ -1,0 +1,8 @@
+# Local distribution package
+/Baker-Choice-Essential.zip
+
+# Local settings
+.env
+.env.*
+Thumbs.db
+.DS_Store

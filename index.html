@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffbf7">
+  <meta name="description" content="Explore celebration cakes, request a personalised cake design and shop baking ingredients and equipment at Baker’s Choice Essential.">
+  <title>Baker’s Choice Essential | Cakes &amp; Baking Supplies</title>
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="preload" href="assets/cherry.jpg" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="designer.js"></script>
+  <script defer src="shop.js"></script>
+</head>
+<body id="home">
+  <header>
+    <div class="wrap bar">
+      <button class="icon-btn menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false" data-icon="menu"></button>
+      <a class="brand" href="#home" aria-label="Baker’s Choice Essential home">
+        <img src="assets/logo.svg" width="58" height="58" alt="">
+        <span>Baker’s Choice<small>Essential</small></span>
+      </a>
+      <nav id="navigation" aria-label="Main">
+        <a class="active" href="#home">Home</a>
+        <div class="navgroup">
+          <button aria-expanded="false">Cakes <i data-icon="down"></i></button>
+          <div class="dropdown">
+            <a href="#cakes">Cakes by occasion</a>
+            <button data-all>All cake designs</button>
+            <button data-product="cherry">Customise a cake</button>
+          </div>
+        </div>
+        <div class="navgroup">
+          <button aria-expanded="false">Baking Supplies <i data-icon="down"></i></button>
+          <div class="dropdown">
+            <a href="#supplies" data-show="All">All supplies</a>
+            <a href="#supplies" data-show="Ingredients">Ingredients</a>
+            <a href="#supplies" data-show="Equipment">Equipment</a>
+          </div>
+        </div>
+        <a href="#about">About Us</a>
+        <button class="mobile-chat" data-chat>Chat with us</button>
+      </nav>
+      <div class="tools">
+        <button class="icon-btn" data-icon="search" aria-label="Search catalogue" data-search></button>
+        <button class="icon-btn bag" aria-label="Order bag" data-bag><i data-icon="bag"></i><span id="count">0</span></button>
+        <button class="btn chat-btn" data-chat><i data-icon="chat"></i>Chat with us</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="slogan">
+      <div class="hero-art" role="img" aria-label="Vintage buttercream cake topped with cherries and tied with burgundy bows"></div>
+      <div class="wrap intro">
+        <div class="eyebrow">Welcome to Baker’s Choice Essential</div>
+        <h1 id="slogan">Cakes for every<br><em>sweet moment.</em><svg class="doodle" viewBox="0 0 68 62" fill="none" aria-hidden="true"><path d="M19 54C18 48 2 25 6 13S29 5 29 29C42 7 61 6 60 20S30 42 19 55Z" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
+        <p>Handcrafted cakes for every occasion, plus quality baking ingredients and equipment for your kitchen.</p>
+        <div class="actions">
+          <a class="btn" href="#cakes">Explore Cakes <i data-icon="arrow"></i></a>
+          <a class="btn line" href="#supplies" data-show="All"><i data-icon="whisk"></i>Baking Supplies</a>
+        </div>
+      </div>
+      <button class="hero-select" data-product="cherry" aria-label="Customise the cherry cake" title="Customise this cake"></button>
+    </section>
+    <section class="wrap section" id="cakes">
+      <div class="section-top">
+        <h2>Cakes by Occasion</h2>
+        <button class="more" data-all aria-expanded="false" aria-controls="cake-list">View all cakes <i data-icon="arrow"></i></button>
+      </div>
+      <div class="cake-list" id="cake-list"></div>
+      <div class="custom">
+        <div><h3>Make it your own</h3><p>Try a new icing colour, add a favourite character request or choose words that feel right.</p></div>
+        <button class="btn" data-product="cherry">Customise a Cake <i data-icon="arrow"></i></button>
+      </div>
+    </section>
+    <section id="supplies" class="section">
+      <div class="wrap">
+        <div class="section-top">
+          <h2>Baking Supplies</h2>
+          <div class="filters" role="group" aria-label="Filter baking supplies">
+            <button aria-pressed="true" data-filter="All">All</button>
+            <button aria-pressed="false" data-filter="Ingredients">Ingredients</button>
+            <button aria-pressed="false" data-filter="Equipment">Equipment</button>
+          </div>
+        </div>
+        <div class="supply-list"></div>
+      </div>
+    </section>
+    <section class="wrap section about" id="about">
+      <img src="assets/logo.svg" alt="" width="74" height="74" loading="lazy">
+      <h2>About Baker’s Choice Essential</h2>
+      <p>We’re glad you’re here. Whether you’re planning a party, remembering someone special or baking at home, we’d love to help you find just the right touch.</p>
+      <p>Choose a cake to personalise or add supplies to your bag. Send us your list and we’ll confirm availability, prices and timing with you.</p>
+      <button class="btn line" data-chat><i data-icon="chat"></i>Chat with us</button>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <div><strong>Baker’s Choice Essential</strong><a href="tel:+2349134685940">+234 913 468 5940</a></div>
+      <div id="networks"></div>
+    </div>
+  </footer>
+  <a class="float" id="whatsapp" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" target="_blank" rel="noopener" data-icon="whatsapp"></a>
+  <dialog aria-labelledby="panel-title">
+    <div class="panel-top"><h2 id="panel-title"></h2><button class="icon-btn" data-close data-icon="close" aria-label="Close"></button></div>
+    <div id="panel"></div>
+  </dialog>
+  <noscript>Please enable JavaScript to explore designs, or call +234 913 468 5940 for orders.</noscript>
+</body>
+</html>
