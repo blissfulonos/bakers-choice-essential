@@ -106,6 +106,20 @@ h1 em {font-weight:500;color:var(--berry);letter-spacing:-.052em}
 .filters [aria-pressed=true] {color:white;border-color:var(--berry);background:var(--berry)}
 .about {display:grid;justify-items:center;text-align:center;gap:20px}
 .about p {max-width:620px;line-height:1.7;color:var(--muted);font-size:17px}
+[hidden] {display:none!important}
+.app-actions {display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.menu-install {display:none}
+.app-notice,.chat-offline {text-align:center;padding:10px 18px;background:var(--blush);color:var(--berry);font-size:15px}
+.app-notice button {text-decoration:underline;font-weight:700}
+.remember {display:flex;align-items:center;gap:10px;margin:18px 0 6px;cursor:pointer}
+.remember input {accent-color:var(--berry);height:20px;width:20px}
+.storage-note {font-size:14px}
+.chat-offline {border-radius:10px;margin:14px 0 0}
+body.offline dialog .social,body.offline .chat-online {display:none}
+body:not(.offline) .chat-offline {display:none}
+@media(display-mode:standalone){
+  footer {padding-bottom:calc(42px + env(safe-area-inset-bottom))}
+}
 footer {padding:42px 0;background:var(--dark);color:white}
 .foot {padding-right:52px}
 .foot strong {display:block;font:500 24px var(--serif);margin-bottom:6px}
@@ -192,6 +206,7 @@ fieldset {border:none;margin:0;padding:0;min-width:0;font-weight:600;font-size:1
   .menu[aria-expanded=true]~nav {display:grid;justify-content:stretch;gap:2px}
   nav .active::after {display:none}
   nav button {width:100%}
+  .menu-install {display:block;text-align:left;padding:10px 0;color:var(--berry)}
   [aria-expanded=true]+.dropdown {position:static;box-shadow:none;background:var(--blush);margin-bottom:6px}
   h1 {font-size:6.15vw}
   .eyebrow {font-size:10px}

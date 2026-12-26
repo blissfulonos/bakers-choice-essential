@@ -2,14 +2,26 @@
 
 ![Baker’s Choice Essential homepage](Homepage-preview.jpg)
 
-Open `index.html` in a browser. The website runs without a build step. To publish it, extract the ZIP and upload the site files together, keeping the `assets` directory alongside `index.html`.
+The storefront is a progressive web app with no build step. Serve this directory over HTTPS or on localhost to enable installation and offline browsing. Opening `index.html` directly only previews the regular website.
+
+## Install and use offline
+
+1. Visit [Baker’s Choice Essential](https://bakerchoice.netlify.app/) while online. Let the catalogue load.
+2. Choose **Install app** from the mobile menu or About Us section. On iPhone or iPad, open the site in Safari and choose **Share → Add to Home Screen**.
+3. Launch the app from your home screen. Browse cakes and supplies, customise a cake or prepare a quote offline. Reconnect before opening a chat.
+
+The order bag is session-only by default. **Keep my bag on this device** saves the items and personalisation details in this browser’s local storage. Turn it off to remove the saved copy. Avoid enabling it on shared devices. Unsubmitted form edits are not saved.
+
+## Publish updates
+
+Keep `index.html`, `manifest.webmanifest`, `sw.js`, `pwa.js`, `shop.js`, `designer.js`, `styles.css`, `_headers` and `assets/` together in the Netlify publish directory. Add any new catalogue assets to the list in `sw.js` and increment its cache version on every release. When a new version is ready, customers can choose **Update now** or close all open copies of the app and reopen it.
 
 ## Before launch
 
 - Confirm the business spelling and social usernames. The WhatsApp number is +234 913 468 5940. Instagram, Telegram and TikTok use @bakerschoiceessential. Update `phone`, `handle` or individual network links near the top of `shop.js`. The footer phone link and the JavaScript fallback are in `index.html`.
 - Confirm the example designs, product availability and flavours in `shop.js`. All photographs are AI-generated examples. If replacing a cake photo, adjust the matching icing outline and message position in `designer.js` to fit the new image.
 - Customers select an item, edit it and request a quote. WhatsApp and Telegram links include a draft. Instagram users can copy the text into the chat. TikTok opens the profile. Check the destination accounts on a phone before sharing the site.
-- The bag uses browser session storage. The site has no order database or payment processing. Opening a chat can share draft details with the selected messaging service. Customers send the message themselves.
+- The site has no order database or payment processing. Opening a chat can share draft details with the selected messaging service. Customers send the message themselves.
 - Icing colours, decorations and inscriptions are approximate visual previews. Details such as age, gender, characters, date and extra design requests are passed along as text.
 
 ## Files

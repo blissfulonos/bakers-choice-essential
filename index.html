@@ -3,14 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fffbf7">
+  <meta name="theme-color" content="#fffcf8">
+  <meta name="apple-mobile-web-app-title" content="Baker’s Choice">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="description" content="Explore celebration cakes, request a personalised cake design and shop baking ingredients and equipment at Baker’s Choice Essential.">
   <title>Baker’s Choice Essential | Cakes &amp; Baking Supplies</title>
   <link rel="icon" href="assets/logo.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="preload" href="assets/cherry.jpg" as="image">
   <link rel="stylesheet" href="styles.css">
   <script defer src="designer.js"></script>
   <script defer src="shop.js"></script>
+  <script defer src="pwa.js"></script>
 </head>
 <body id="home">
   <header>
@@ -40,6 +45,7 @@
         </div>
         <a href="#about">About Us</a>
         <button class="mobile-chat" data-chat>Chat with us</button>
+        <button class="menu-install" data-install hidden>Install app</button>
       </nav>
       <div class="tools">
         <button class="icon-btn" data-icon="search" aria-label="Search catalogue" data-search></button>
@@ -48,6 +54,8 @@
       </div>
     </div>
   </header>
+  <div class="app-notice" id="offline" role="status" hidden>You’re offline. You can still browse and design a cake. Reconnect to send an enquiry.</div>
+  <div class="app-notice" id="update" role="status" hidden>A new version is ready. <button>Update now</button></div>
   <main>
     <section class="hero" aria-labelledby="slogan">
       <div class="hero-art" role="img" aria-label="Vintage buttercream cake topped with cherries and tied with burgundy bows"></div>
@@ -91,7 +99,10 @@
       <h2>About Baker’s Choice Essential</h2>
       <p>We’re glad you’re here. Whether you’re planning a party, remembering someone special or baking at home, we’d love to help you find just the right touch.</p>
       <p>Choose a cake to personalise or add supplies to your bag. Send us your list and we’ll confirm availability, prices and timing with you.</p>
-      <button class="btn line" data-chat><i data-icon="chat"></i>Chat with us</button>
+      <div class="app-actions">
+        <button class="btn line" data-chat><i data-icon="chat"></i>Chat with us</button>
+        <button class="btn" data-install hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Install app</button>
+      </div>
     </section>
   </main>
   <footer>

@@ -105,13 +105,22 @@ function search() {
 }
 
 let bag = [];
+let rememberBag = false;
+const savedBagKey = 'bce-saved-bag';
+try { rememberBag = localStorage.getItem(savedBagKey) !== null; } catch { /* Storage is optional. */ }
 try {
-  const saved = JSON.parse(sessionStorage.getItem('bce-bag'));
+  const saved = JSON.parse(rememberBag ? localStorage.getItem(savedBagKey) : sessionStorage.getItem('bce-bag'));
   if (Array.isArray(saved)) bag = saved.filter(item => item && product(item.id) && Number.isInteger(item.qty) && item.qty > 0 && item.qty <= 99 && item.details && typeof item.details === 'object');
 } catch { /* Private browsing may disable storage. */ }
 function updateBag() {
   $('#count').textContent = bag.reduce((sum, item) => sum + item.qty, 0);
   try { sessionStorage.setItem('bce-bag', JSON.stringify(bag)); } catch { /* Keep the bag available in memory. */ }
+  if (rememberBag) {
+    try {
+      if (bag.length) localStorage.setItem(savedBagKey, JSON.stringify(bag));
+      else { localStorage.removeItem(savedBagKey); rememberBag = false; }
+    } catch { rememberBag = false; }
+  }
 }
 updateBag();
 
@@ -174,9 +183,23 @@ function review() {
     return `<div class="order">${photo(p)}<div><strong>${item.qty} × ${itemTitle(p)}</strong><p>${escapeText(itemInfo(item))}</p>
       <button data-edit="${i}">Edit</button><button data-remove="${i}">Remove</button></div></div>`;
   }).join('') + `
+    <label class="remember"><input type="checkbox" id="remember" ${rememberBag ? 'checked' : ''}>Keep my bag on this device</label>
+    <p class="storage-note" role="status">This includes any personal details you added. Leave it off on a shared device.</p>
     <p class="note">Ask us to confirm the price and availability. Your order is only final once we agree on the details in chat.</p>
     <button class="btn wide" data-quote>Request a quote ${icon('arrow')}</button>
     <button class="continue" data-close>Continue shopping</button>`);
+  $('#remember').onchange = e => {
+    const save = e.target.checked;
+    try {
+      if (save) localStorage.setItem(savedBagKey, JSON.stringify(bag));
+      else localStorage.removeItem(savedBagKey);
+      rememberBag = save;
+      $('.storage-note').textContent = save ? 'Saved here, including any personal details. Uncheck to remove the saved copy.' : 'Your bag is now only available in this session.';
+    } catch {
+      e.target.checked = rememberBag;
+      $('.storage-note').textContent = 'Your browser couldn’t change the saved bag. Check your storage settings.';
+    }
+  };
 }
 function contactLinks(message = '', compact = false) {
   return networks.filter(([key]) => !message || key !== 'tiktok').map(([key, label, url]) => {
@@ -190,11 +213,11 @@ function chat(quote = false) {
   const message = quote ? 'Hello Baker’s Choice Essential! Please confirm price and availability for my order.\n\n' +
     bag.map(item => item.qty + ' × ' + itemTitle(product(item.id)) + '\n' + itemInfo(item)).join('\n\n') : '';
   openPanel(quote ? 'Request a quote' : 'Chat with us', quote ?
-    `<p>Review your message, then open a chat and press send. For Instagram, copy the message and paste it into the chat.</p>
+    `<p class="chat-online">Review your message, then open a chat and press send. For Instagram, copy the message and paste it into the chat.</p>
     <textarea class="message" aria-label="Quote request" rows="6" readonly></textarea>
     <button class="copy" data-copy>Copy message</button><button class="copy" data-bag>Review bag</button>` :
     '<p>Welcome to Baker’s Choice Essential! We’re glad you’re here. Take your time exploring, and let us know how we can help.</p>');
-  panel.insertAdjacentHTML('beforeend', contactLinks(message));
+  panel.insertAdjacentHTML('beforeend', '<p class="chat-offline" role="status">You’re offline. Reconnect to open a chat or call <a href="tel:+2349134685940">+234 913 468 5940</a>.</p>' + contactLinks(message));
   if (quote) {
     $('.message').value = message;
     $('[data-copy]').onclick = async e => {
